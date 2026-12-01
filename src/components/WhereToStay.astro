@@ -1,5 +1,7 @@
 ---
-import { HOTEL_BOOKING_URL } from '../config';
+import { HOTEL_BOOKING_EMAIL } from '../config';
+
+const bookingMailto = `mailto:${HOTEL_BOOKING_EMAIL}`;
 ---
 
 <section class="stay">
@@ -21,20 +23,23 @@ import { HOTEL_BOOKING_URL } from '../config';
 
       <div class="prose">
         <p>
-          We'd love for everyone to stay together and make a proper occasion of the celebrations!
-          We've arranged a <strong>special wedding rate at Dunadry Hotel and Gardens</strong>, where
-          we'd be delighted for you to join us.
+          We've arranged a <strong>special wedding rate of £175 per room, including breakfast</strong>,
+          at Dunadry Hotel and Gardens.
         </p>
         <p>
-          We'd love as many of you as possible to stay with us and make a proper occasion of the
-          celebrations, so we'd recommend booking your room early.
+          To book your stay, please email <a href={bookingMailto}>{HOTEL_BOOKING_EMAIL}</a> who will
+          be happy to arrange your room. We'd recommend booking early to avoid disappointment.
+        </p>
+        <p>
+          We hope you'll join us for a little longer and enjoy the Easter weekend together!
         </p>
       </div>
 
       <p class="stay__cta">
-        <a class="btn btn--solid" href={HOTEL_BOOKING_URL} target="_blank" rel="noopener noreferrer">
-          Book your stay
-        </a>
+        <!-- Rooms are booked by emailing the hotel, so this opens a message
+             rather than a booking page. No target="_blank": a mailto: does
+             not open a tab, and the attribute only confuses screen readers. -->
+        <a class="btn btn--solid" href={bookingMailto}>Book your stay</a>
       </p>
     </div>
   </div>

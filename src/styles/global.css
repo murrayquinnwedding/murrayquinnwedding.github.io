@@ -219,6 +219,29 @@ img {
   font-weight: 700;
 }
 
+/* The hotel's address in "Where to Stay" is the only inline link on the
+   site. Browser-default blue would be badly out of place, so it takes the
+   button label's brown with a quiet underline. */
+.prose a {
+  color: var(--c-gold-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  /* Long addresses must not push the column wider on a narrow phone. */
+  overflow-wrap: break-word;
+  transition: color 0.25s ease;
+}
+
+.prose a:hover,
+.prose a:focus-visible {
+  color: var(--c-ink);
+}
+
+.prose a:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 2px;
+}
+
 /* Buttons ---------------------------------------------------------------- */
 
 .btn {

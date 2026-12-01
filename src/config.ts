@@ -21,5 +21,9 @@ export const CONTACT = {
   whatsapp: '447748018912',
 };
 
-/** Where the "Book your stay" button points. */
-export const HOTEL_BOOKING_URL = 'https://dunadry.com/';
+/**
+ * Rooms are booked by emailing the hotel directly rather than through a
+ * booking page, so the "Book your stay" button opens a message to them.
+ * This is a business address, not a personal one.
+ */
+export const HOTEL_BOOKING_EMAIL = 'sjferguson@dunadry.com';
